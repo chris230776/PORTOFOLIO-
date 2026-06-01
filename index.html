@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+     PORTFOLIO — MODÈLE NORMADIS
+     COMMENT L'UTILISER :
+     1. Remplace tout ce qui est entre {{ ... }} par tes infos.
+     2. Mets ta photo : remplace "photo.jpg" (même dossier).
+     3. Garde 3 à 5 réalisations max, TOUJOURS anonymisées.
+     4. Renomme ce fichier "index.html".
+     5. Crée un dépôt GitHub nommé : TON-PSEUDO.github.io
+     6. Dépose ce fichier + ta photo + ton CV.pdf dedans.
+     7. Active GitHub Pages (Settings > Pages > branch main).
+     => Ton site sera en ligne : https://TON-PSEUDO.github.io
+     ⚠️ Avant de publier : valide la CHECKLIST d'anonymisation.
+     ============================================================ -->
+<title>{{PRÉNOM NOM}} — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF7F1;
+    --ink:#1A2B4A;
+    --ink-soft:#4a5a72;
+    --gold:#C9A961;
+    --gold-deep:#a8893f;
+    --line:#e6ded0;
+    --card:#fffdf9;
+    --shadow:0 14px 40px -18px rgba(26,43,74,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Spline Sans",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 85% -5%, rgba(201,169,97,.16), transparent 60%),
+      radial-gradient(50% 45% at -5% 100%, rgba(26,43,74,.07), transparent 60%);
+  }
+
+  /* nav */
+  nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;position:sticky;top:0;z-index:20;
+    background:rgba(250,247,241,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-family:"Fraunces",serif;font-weight:900;font-size:1.15rem;letter-spacing:.3px}
+  .brand span{color:var(--gold-deep)}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--gold-deep)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* hero */
+  header{padding:78px 0 60px}
+  .eyebrow{
+    font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;margin-bottom:18px;
+  }
+  h1{
+    font-family:"Fraunces",serif;font-weight:900;
+    font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;
+    letter-spacing:-.5px;margin-bottom:18px;
+  }
+  h1 em{font-style:italic;color:var(--gold-deep)}
+  .lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--ink-soft);max-width:620px;margin-bottom:14px}
+  .meta-line{font-size:.98rem;color:var(--ink-soft);margin-bottom:30px}
+  .meta-line strong{color:var(--ink)}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:40px;text-decoration:none;
+    font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+
+  /* sections */
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .sec-num{font-family:"Fraunces",serif;font-style:italic;color:var(--gold-deep);font-size:1.1rem}
+  h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-.3px}
+  .about p{font-size:1.12rem;max-width:680px;color:var(--ink-soft)}
+  .about strong{color:var(--ink)}
+
+  /* certifs */
+  .grid{display:grid;gap:18px}
+  .certs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .cert{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;
+  }
+  .cert:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .cert::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-deep))}
+  .cert .badge{font-size:1.4rem;margin-bottom:10px;display:block}
+  .cert h3{font-family:"Fraunces",serif;font-size:1.1rem;font-weight:600;margin-bottom:4px}
+  .cert .org{font-size:.85rem;color:var(--gold-deep);font-weight:600}
+  .cert .date{font-size:.82rem;color:var(--ink-soft);margin-top:6px}
+
+  /* réalisations */
+  .works{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .work{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;
+  }
+  .work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .work .tag{
+    align-self:flex-start;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:600;color:var(--gold-deep);background:rgba(201,169,97,.12);
+    padding:5px 12px;border-radius:30px;margin-bottom:14px;
+  }
+  .work h3{font-family:"Fraunces",serif;font-size:1.25rem;font-weight:600;margin-bottom:10px;line-height:1.25}
+  .work p{font-size:.96rem;color:var(--ink-soft);flex-grow:1}
+  .work .link{margin-top:16px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--gold)}
+  .work .link:hover{color:var(--gold-deep)}
+
+  /* skills */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:.9rem;font-weight:500}
+
+  /* contact */
+  .contact-box{
+    background:var(--ink);color:var(--paper);border-radius:24px;
+    padding:clamp(34px,5vw,56px);text-align:center;
+  }
+  .contact-box h2{color:var(--paper)}
+  .contact-box p{color:rgba(250,247,241,.7);margin:12px auto 26px;max-width:440px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact-links a{
+    color:var(--paper);text-decoration:none;font-weight:600;
+    border:1.5px solid rgba(250,247,241,.3);padding:11px 22px;border-radius:40px;transition:.2s;
+  }
+  .contact-links a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+  footer{padding:40px 0;text-align:center;color:var(--ink-soft);font-size:.85rem}
+
+  /* load animation */
+  .reveal{opacity:0;transform:translateY(22px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}
+  .d4{animation-delay:.35s}.d5{animation-delay:.45s}
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <div class="brand">{{Prénom}} <span>{{Nom}}</span></div>
+  <div class="nav-links">
+    <a href="#about">Profil</a>
+    <a href="#certifs">Certifications</a>
+    <a href="#works">Réalisations</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="wrap">
+  <p class="eyebrow reveal d1">{{Ta formation — ex : BTS NDRC · ISSEC Pigier}}</p>
+  <h1 class="reveal d2">{{Prénom}}<br><em>{{Nom}}</em></h1>
+  <p class="lead reveal d3">{{Ton accroche en 1 phrase — ex : Future Business Developer, je transforme la donnée en rendez-vous.}}</p>
+  <p class="meta-line reveal d3">Stage <strong>{{mois → mois}}</strong> · <strong>{{NORMADIS / Cabinet BGL}}</strong> · Toulouse</p>
+  <div class="cta reveal d4">
+    <a class="btn btn-primary" href="#contact">Me contacter</a>
+    <a class="btn btn-ghost" href="CV.pdf" target="_blank">Voir mon CV ↗</a>
+  </div>
+</header>
+
+<section id="about" class="wrap about">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Profil</h2></div>
+  <p>{{2–3 phrases sur toi : ta formation, ce qui te motive, ce que tu sais faire. Ex : Étudiante en BTS NDRC, j'ai mené une mission de prospection B2B et de qualification de comptes au sein d'un cabinet de conseil. J'aime <strong>la relation client, la rigueur et le travail de la donnée</strong>.}}</p>
+</section>
+
+<section id="certifs" class="wrap">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Certifications &amp; diplômes</h2></div>
+  <!-- Duplique un bloc .cert par certification obtenue. Supprime ceux que tu n'as pas. -->
+  <div class="grid certs">
+    <div class="cert"><span class="badge">🎓</span><h3>{{Nom de la certif}}</h3><div class="org">{{Organisme}}</div><div class="date">{{Année}}</div></div>
+    <div class="cert"><span class="badge">🛡️</span><h3>{{Nom de la certif}}</h3><div class="org">{{Organisme}}</div><div class="date">{{Année}}</div></div>
+    <div class="cert"><span class="badge">📊</span><h3>{{Nom de la certif}}</h3><div class="org">{{Organisme}}</div><div class="date">{{Année}}</div></div>
+    <div class="cert"><span class="badge">🏫</span><h3>{{Ton diplôme en cours}}</h3><div class="org">{{École}}</div><div class="date">{{En cours}}</div></div>
+  </div>
+</section>
+
+<section id="works" class="wrap">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Réalisations</h2></div>
+  <!-- 3 à 5 max. TOUJOURS anonymisé : jamais de nom de client réel. -->
+  <div class="grid works">
+    <div class="work">
+      <span class="tag">{{Compétence — ex : Data}}</span>
+      <h3>{{Titre de la réalisation}}</h3>
+      <p>{{Décris le contexte ANONYMISÉ, ce que tu as fait, le résultat. Ex : Constitution d'une base de 200 fiches prospects "100% appelables" pour une PME aéronautique (~80 salariés), via sources publiques. Méthode OSINT légale, zéro donnée inventée.}}</p>
+      <a class="link" href="#">Voir l'exemple ↗</a>
+    </div>
+    <div class="work">
+      <span class="tag">{{Compétence}}</span>
+      <h3>{{Titre}}</h3>
+      <p>{{Contexte anonymisé + action + résultat.}}</p>
+      <a class="link" href="#">Voir l'exemple ↗</a>
+    </div>
+    <div class="work">
+      <span class="tag">{{Compétence}}</span>
+      <h3>{{Titre}}</h3>
+      <p>{{Contexte anonymisé + action + résultat.}}</p>
+      <a class="link" href="#">Voir l'exemple ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Compétences</h2></div>
+  <div class="skills">
+    <span class="skill">{{Compétence}}</span>
+    <span class="skill">{{Compétence}}</span>
+    <span class="skill">{{Compétence}}</span>
+    <span class="skill">{{Compétence}}</span>
+    <span class="skill">{{Compétence}}</span>
+    <span class="skill">{{Outil — ex : Pipedrive}}</span>
+    <span class="skill">{{Langue — ex : Anglais B2}}</span>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact-box reveal d1">
+    <h2>Travaillons ensemble</h2>
+    <p>Je recherche {{une alternance / un emploi / un stage}} en {{ton domaine}}. Disponible {{date}}.</p>
+    <div class="contact-links">
+      <a href="mailto:{{ton.email@exemple.com}}">✉️ Email</a>
+      <a href="https://linkedin.com/in/{{ton-profil}}" target="_blank">in LinkedIn</a>
+      <a href="CV.pdf" target="_blank">📄 CV</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">© {{Année}} {{Prénom Nom}} · Portfolio</footer>
+
+</body>
+</html>
